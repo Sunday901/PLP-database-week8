@@ -1,0 +1,41 @@
+-- ==========================================
+-- Question 1: Creating a Complete Database Backup
+-- ==========================================
+-- Command to run in system terminal:
+-- mysqldump -u root -p sales > sales_backup.sql
+--
+-- Explanation:
+-- * mysqldump: The MySQL command-line utility that exports database schemas and
+--   data into a SQL script file.
+-- * -u root: Connects to MySQL as the root user.
+-- * -p: Prompts interactively for the root password so it is not exposed in
+--   command history or scripts.
+-- * sales: Specifies the single target database to back up.
+-- * > sales_backup.sql: Redirects the SQL dump output into sales_backup.sql.
+--
+-- Why regular backups are important:
+-- Regular backups protect against data loss caused by accidental deletions or bad
+-- updates, hardware/disk failure, software bugs, or ransomware/security incidents.
+-- Taking a backup right before major schema or data changes gives you a clean
+-- rollback point if something goes wrong.
+
+
+-- ==========================================
+-- Question 2: Backing Up All Databases
+-- ==========================================
+-- Command to run in system terminal:
+-- mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- Explanation:
+-- * --all-databases: Exports every database on the MySQL server instance,
+--   including CREATE DATABASE statements and system/user metadata databases.
+-- * -u root -p: Authenticates as root and prompts for the password.
+-- * > all_databases_backup.sql: Writes the full server dump to
+--   all_databases_backup.sql.
+--
+-- Why backing up all databases is important before server migration:
+-- A server migration moves the entire environment, not just one application
+-- database. Backing up all databases ensures no supporting or related databases
+-- are left behind, preserves user accounts/privileges and server-level objects
+-- stored in system databases, and provides a full fallback copy if the migration
+-- fails or needs to be rolled back.
